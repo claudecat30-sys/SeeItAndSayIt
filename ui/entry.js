@@ -16,7 +16,7 @@
   var KEY = 'sis_shell_url';
   function closeShell() { if (frame) { frame.remove(); frame = null; } document.documentElement.classList.remove('sis-shell'); try { sessionStorage.removeItem(KEY); } catch (e) {} }
   /* 框架裡的頁面會回報自己的網址（file:// 開啟時外層讀不到框架的網址，所以用訊息）；記下來，重新整理時才能回到同一頁 */
-  function remember(href) { try { var x = new URL(href, location.href); x.searchParams.delete('sis'); x.searchParams.delete('ui'); /* 總頁：各級在別的倉庫（同一個網站底下的 SeeItAndSayIt_s1～s6），也要記得住 */ var base = new URL('.', location.href).href; if ((x.href.indexOf(base) !== 0 && !(x.origin === location.origin && /\/SeeItAndSayIt_s[1-6]\/S[1-6]\//.test(x.pathname))) || !/\.html?$/i.test(x.pathname)) return; sessionStorage.setItem(KEY, x.href); } catch (e) {} }
+  function remember(href) { try { var x = new URL(href, location.href); x.searchParams.delete('sis'); x.searchParams.delete('ui'); var base = new URL('.', location.href).href; if ((x.href.indexOf(base) !== 0 && !(x.origin === location.origin && /\/SeeItAndSayIt_s[1-6]\/S[1-6]\//.test(x.pathname))) || !/\.html?$/i.test(x.pathname)) return; sessionStorage.setItem(KEY, x.href); } catch (e) {} }
   function openShell(href) {
     closeShell();
     var u = href; try { var x = new URL(href, location.href); if (window.SIS_TOK) x.searchParams.set('sis', window.SIS_TOK()); var ui = window.SIS_UI ? window.SIS_UI() : ''; if (ui) x.searchParams.set('ui', ui); u = x.href; } catch (e) {}
